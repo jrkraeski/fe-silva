@@ -340,6 +340,75 @@
   .whatsapp-float .wa-icon{width:30px;height:30px;border-radius:50%;background:#fff;color:#25D366;display:flex;align-items:center;justify-content:center}
   @media (max-width:600px){.whatsapp-float span:last-child{display:none}}
 
+  /* ============ Regras de dezembro (pop-up natalino) ============ */
+  .dez-modal{
+    border:none;padding:0;margin:auto;width:min(560px, calc(100% - 32px));max-height:calc(100dvh - 32px);
+    background:var(--creme);color:var(--ink);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;
+  }
+  .dez-modal::backdrop{background:rgba(58,36,23,.62)}
+  .dez-modal[open]{display:flex;flex-direction:column;animation:dez-in .35s ease-out}
+  @keyframes dez-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  .dez-picado{display:flex;gap:6px;padding:0 10px;position:relative;flex-shrink:0}
+  .dez-picado::before{content:'';position:absolute;left:0;right:0;top:6px;height:2px;background:var(--ink);opacity:.7}
+  .dez-picado i{
+    flex:1;height:58px;margin-top:6px;position:relative;
+    clip-path:polygon(0 0,100% 0,100% 84%,87.5% 100%,75% 84%,62.5% 100%,50% 84%,37.5% 100%,25% 84%,12.5% 100%,0 84%);
+    background:
+      radial-gradient(circle at 50% 46%, var(--creme) 0 4px, transparent 4.5px),
+      radial-gradient(circle at 50% 22%, var(--creme) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 50% 70%, var(--creme) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 28% 46%, var(--creme) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 72% 46%, var(--creme) 0 3px, transparent 3.5px),
+      var(--c);
+  }
+  .dez-picado i:nth-child(6n+1){--c:var(--rosa)}
+  .dez-picado i:nth-child(6n+2){--c:var(--mostarda)}
+  .dez-picado i:nth-child(6n+3){--c:var(--turquesa)}
+  .dez-picado i:nth-child(6n+4){--c:var(--terracota)}
+  .dez-picado i:nth-child(6n+5){--c:var(--cobalto)}
+  .dez-picado i:nth-child(6n+6){--c:var(--verde)}
+  .dez-body{padding:22px 30px 26px;overflow-y:auto;overflow-x:hidden;position:relative}
+  .dez-flor{position:absolute;pointer-events:none;opacity:.95}
+  .dez-flor.a{width:150px;height:150px;right:-44px;top:46px}
+  .dez-flor.b{width:120px;height:120px;right:-44px;bottom:-44px}
+  #nb-flor .lf{fill:var(--verde)}
+  #nb-flor .b1{fill:var(--terracota)}
+  #nb-flor .b2{fill:var(--rosa)}
+  #nb-flor .ct{fill:var(--mostarda)}
+  .dez-close{
+    position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--creme);color:var(--ink);font-size:22px;line-height:1;box-shadow:var(--shadow-md);
+  }
+  .dez-modal .eyebrow{margin-bottom:10px}
+  .dez-modal h2{font-family:'Yeseva One',serif;font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.1;color:var(--terracota-dark);max-width:80%}
+  .dez-intro{margin:12px 0 18px;font-size:15px;max-width:92%}
+  .dez-grupo{background:var(--marfim);border-radius:14px;padding:14px 18px;margin-bottom:12px;position:relative}
+  .dez-grupo h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--terracota);margin-bottom:8px}
+  .dez-grupo ul{list-style:none;display:grid;gap:7px}
+  .dez-grupo li{font-size:14.5px;padding-left:20px;position:relative;line-height:1.45}
+  .dez-grupo li::before{content:'';position:absolute;left:2px;top:.5em;width:8px;height:8px;transform:rotate(45deg);background:var(--mostarda)}
+  .dez-grupo .ex{font-size:13px;color:var(--terracota-dark);font-weight:500;padding-left:20px}
+  .dez-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative}
+  .dez-acoes .btn{font-size:14px}
+  .dez-nota{font-size:12.5px;opacity:.75;margin-top:12px;position:relative}
+  .dez-abrir{
+    position:fixed;bottom:26px;left:26px;z-index:60;display:none;align-items:center;gap:8px;
+    padding:12px 18px;border:none;border-radius:100px;cursor:pointer;font-family:'Rubik',sans-serif;
+    font-weight:600;font-size:13.5px;background:var(--terracota);color:var(--creme);box-shadow:var(--shadow-md);
+  }
+  .dez-abrir.on{display:flex}
+  .dez-abrir svg{width:20px;height:20px}
+  @media (max-width:600px){
+    .dez-body{padding:18px 20px 22px}
+    .dez-picado i{height:46px}
+    .dez-picado i:nth-child(n+7){display:none}
+    .dez-flor.a{width:110px;height:110px;right:-38px;top:52px}
+    .dez-flor.b{width:86px;height:86px;right:-36px;bottom:-36px}
+    .dez-nota{padding-right:36px}
+    .dez-abrir{bottom:30px;left:16px;padding:11px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){.dez-modal[open]{animation:none}}
+
   @media (max-width:900px){
     section{padding:80px 24px}
     .hero{padding:120px 24px 60px}
@@ -758,6 +827,77 @@
   <span>Agendar pelo WhatsApp</span>
 </a>
 
+<!-- ============ REGRAS DE DEZEMBRO (pop-up natalino, some sozinho em 01/01/2027) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="nb-p" d="M0 0 C10 -9 34 -10 50 0 C34 10 10 9 0 0Z"/>
+    <symbol id="nb-flor" viewBox="-55 -55 110 110">
+      <g class="lf"><use href="#nb-p" transform="rotate(36)"/><use href="#nb-p" transform="rotate(108)"/><use href="#nb-p" transform="rotate(180)"/><use href="#nb-p" transform="rotate(252)"/><use href="#nb-p" transform="rotate(324)"/></g>
+      <g class="b1"><use href="#nb-p" transform="rotate(0) scale(.9)"/><use href="#nb-p" transform="rotate(60) scale(.9)"/><use href="#nb-p" transform="rotate(120) scale(.9)"/><use href="#nb-p" transform="rotate(180) scale(.9)"/><use href="#nb-p" transform="rotate(240) scale(.9)"/><use href="#nb-p" transform="rotate(300) scale(.9)"/></g>
+      <g class="b2"><use href="#nb-p" transform="rotate(30) scale(.58)"/><use href="#nb-p" transform="rotate(90) scale(.58)"/><use href="#nb-p" transform="rotate(150) scale(.58)"/><use href="#nb-p" transform="rotate(210) scale(.58)"/><use href="#nb-p" transform="rotate(270) scale(.58)"/><use href="#nb-p" transform="rotate(330) scale(.58)"/></g>
+      <g class="ct"><circle cx="0" cy="-4" r="2.6"/><circle cx="3.8" cy="-1.2" r="2.6"/><circle cx="2.4" cy="3.2" r="2.6"/><circle cx="-2.4" cy="3.2" r="2.6"/><circle cx="-3.8" cy="-1.2" r="2.6"/></g>
+      <circle class="lf" r="1.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<dialog class="dez-modal" id="dezModal" aria-labelledby="dezTitulo">
+  <div class="dez-picado" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="dez-body">
+    <svg class="dez-flor a" aria-hidden="true"><use href="#nb-flor"/></svg>
+    <button class="dez-close" type="button" aria-label="Fechar">×</button>
+    <div class="eyebrow">Agenda de dezembro</div>
+    <h2 id="dezTitulo">Regras de agendamento</h2>
+    <p class="dez-intro">Dezembro é o mês mais disputado do ano. Pra garantir o seu horário e respeitar a agenda de todas as clientes, os atendimentos marcados para dezembro seguem estas regras:</p>
+
+    <div class="dez-grupo">
+      <h3>Reserva do horário</h3>
+      <ul>
+        <li><strong>Sinal de 50%</strong> do valor de todos os serviços agendados, via Pix.</li>
+        <li>Envie o comprovante no WhatsApp logo após o Pix. O horário só fica reservado depois que o comprovante for validado.</li>
+        <li>O sinal é descontado do valor total no dia do atendimento.</li>
+      </ul>
+    </div>
+
+    <div class="dez-grupo">
+      <h3>Cancelamento e reagendamento</h3>
+      <ul>
+        <li><strong>Com 48h ou mais</strong> de antecedência: o sinal é devolvido via Pix em até 24h.</li>
+        <li><strong>Com menos de 48h</strong>: o sinal vira crédito pro próximo atendimento, válido até 31/01/2027. Reagendar com menos de 48h conta como cancelamento.</li>
+        <li><strong>Falta sem aviso</strong>: o sinal fica retido, sem devolução e sem crédito.</li>
+      </ul>
+      <p class="ex">Exemplo: atendimento na quinta às 14h, avise até terça às 14h.</p>
+    </div>
+
+    <div class="dez-grupo">
+      <h3>Atrasos</h3>
+      <ul>
+        <li>Tolerância máxima de <strong>15 minutos</strong>. Depois disso, o horário é perdido e conta como falta (sinal retido).</li>
+      </ul>
+    </div>
+
+    <div class="dez-grupo">
+      <h3>Nosso compromisso</h3>
+      <ul>
+        <li>Se precisarmos cancelar, você recebe <strong>100% do valor de volta</strong> via Pix e tem prioridade no reagendamento.</li>
+        <li>Casos de doença ou emergência são avaliados individualmente.</li>
+      </ul>
+    </div>
+
+    <div class="dez-acoes">
+      <a class="btn btn-primary" href="https://wa.me/5548991535377?text=Ol%C3%A1%2C%20F%C3%AA!%20Li%20as%20regras%20de%20dezembro%20e%20quero%20agendar." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <button class="btn btn-ghost dez-ok" type="button">Entendi</button>
+    </div>
+    <p class="dez-nota">As regras valem igualmente para todas as clientes.</p>
+  </div>
+  <svg class="dez-flor b" aria-hidden="true"><use href="#nb-flor"/></svg>
+</dialog>
+
+<button class="dez-abrir" id="dezAbrir" type="button" aria-haspopup="dialog">
+  <svg aria-hidden="true"><use href="#nb-flor"/></svg>
+  Regras de dezembro
+</button>
+
 <script>
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
@@ -797,6 +937,27 @@
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'whatsapp_direto' });
     });
   });
+
+  // Regras de dezembro: abre sozinho uma vez por visita e some a partir de 01/01/2027
+  const dezModal = document.getElementById('dezModal');
+  const dezAbrir = document.getElementById('dezAbrir');
+  if (new Date() < new Date(2027, 0, 1) && typeof dezModal.showModal === 'function') {
+    dezAbrir.classList.add('on');
+    const abrirDez = () => dezModal.showModal();
+    const fecharDez = () => dezModal.close();
+    dezAbrir.addEventListener('click', abrirDez);
+    dezModal.querySelector('.dez-close').addEventListener('click', fecharDez);
+    dezModal.querySelector('.dez-ok').addEventListener('click', fecharDez);
+    dezModal.addEventListener('click', e => { if (e.target === dezModal) fecharDez(); });
+    let jaViu = false;
+    try { jaViu = sessionStorage.getItem('dezVisto') === '1'; } catch (e) {}
+    if (!jaViu) {
+      setTimeout(() => {
+        if (!dezModal.open) abrirDez();
+        try { sessionStorage.setItem('dezVisto', '1'); } catch (e) {}
+      }, 1500);
+    }
+  }
 </script>
 </body>
 </html>
