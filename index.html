@@ -348,6 +348,7 @@
   .dez-modal::backdrop{background:rgba(58,36,23,.62)}
   .dez-modal[open]{display:flex;flex-direction:column;animation:dez-in .35s ease-out}
   @keyframes dez-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  .dez-modal .tile-bg{position:absolute;inset:0;background-size:120px;opacity:.14;pointer-events:none}
   .dez-picado{display:flex;gap:6px;padding:0 10px;position:relative;flex-shrink:0}
   .dez-picado::before{content:'';position:absolute;left:0;right:0;top:6px;height:2px;background:var(--ink);opacity:.7}
   .dez-picado i{
@@ -842,6 +843,7 @@
 </svg>
 
 <dialog class="dez-modal" id="dezModal" aria-labelledby="dezTitulo">
+  <div class="tile-bg" aria-hidden="true"></div>
   <div class="dez-picado" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="dez-body">
     <svg class="dez-flor a" aria-hidden="true"><use href="#nb-flor"/></svg>
