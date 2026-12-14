@@ -137,6 +137,7 @@
   .mobile-panel a{text-decoration:none;color:var(--ink);font-size:16px;font-weight:500;padding:12px 8px;border-bottom:1px solid var(--marfim)}
   .mobile-panel a:last-child{border-bottom:none}
   .mobile-panel .btn{text-align:center;margin-top:8px}
+  .nav-links a.btn-primary, .mobile-panel a.btn-primary{color:var(--creme)}
 
   @media (max-width:880px){
     .nav-links{display:none}
@@ -195,6 +196,23 @@
   .timeline .y{font-family:'Yeseva One',serif;font-size:26px;color:var(--turquesa)}
   .timeline .l{font-size:12px;color:var(--ink);line-height:1.4}
   @media (max-width:700px){.timeline{grid-template-columns:repeat(2,1fr)}}
+
+  /* ============ Destaques (páginas de serviço) ============ */
+  .destaques{padding-bottom:0}
+  .destaques .container{max-width:900px}
+  .destaques-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+  .destaque{display:block;text-decoration:none;color:var(--ink)}
+  .destaque:hover{color:var(--ink)}
+  .destaque .foto{aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-md);margin-bottom:22px}
+  .destaque img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .4s}
+  .destaque:hover img{transform:scale(1.03)}
+  .destaque h3{font-family:'Yeseva One',serif;font-weight:400;font-size:27px;color:var(--terracota-dark);margin-bottom:6px}
+  .destaque p{font-size:16px;line-height:1.65;margin-bottom:10px;max-width:440px}
+  .destaque .preco{display:inline-block;margin-right:18px;font-weight:600}
+  .destaque .mais{color:var(--terracota);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .destaque:focus-visible{outline:3px solid var(--turquesa);outline-offset:6px;border-radius:20px}
+  @media (max-width:700px){.destaques-grid{grid-template-columns:1fr;gap:44px}}
+  @media (prefers-reduced-motion:reduce){.destaque img{transition:none}.destaque:hover img{transform:none}}
 
   /* ============ Serviços ============ */
   .services-intro{max-width:900px;margin:0 auto}
@@ -412,6 +430,7 @@
 
   @media (max-width:900px){
     section{padding:80px 24px}
+    .destaques{padding-bottom:0}
     .hero{padding:120px 24px 60px}
     .contact-layout{flex-direction:column}
   }
@@ -508,6 +527,27 @@
         <div><div class="y serif">1º</div><div class="l">cantinho alugado, só dela, pra ela</div></div>
         <div><div class="y serif">∞</div><div class="l">xícaras de café e conversa</div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESTAQUES: levam às páginas de serviço ============ -->
+<section class="destaques">
+  <div class="container">
+    <h2 class="section-title">Pele e depilação, com calma.</h2>
+    <div class="destaques-grid">
+      <a class="destaque" href="/limpeza-de-pele/">
+        <div class="foto"><img src="img/limpeza-de-pele.webp" alt="" width="572" height="715" loading="lazy" /></div>
+        <h3>Limpeza de pele</h3>
+        <p>Facial, costas e colo. Veja como é o atendimento e o que avisar antes de vir.</p>
+        <span class="preco">A partir de R$ 150</span><span class="mais">Saiba mais</span>
+      </a>
+      <a class="destaque" href="/depilacao/">
+        <div class="foto"><img src="img/depilacao.webp" alt="" width="840" height="1050" loading="lazy" /></div>
+        <h3>Depilação com cera</h3>
+        <p>Rosto, axila, perna e virilha. Veja o tamanho ideal do pelo e os cuidados depois.</p>
+        <span class="preco">A partir de R$ 35</span><span class="mais">Saiba mais</span>
+      </a>
     </div>
   </div>
 </section>
