@@ -1,0 +1,13 @@
+# Repositório público (GitHub Pages): só os arquivos do site entram.
+# Todo o resto da pasta (marketing, marca, gráfica, fontes) fica só local.
+/*
+!/.gitignore
+!/index.html
+!/CNAME
+!/robots.txt
+!/sitemap.xml
+!/img/
+!/limpeza-de-pele/
+
+# Dentro de img/, as fotos reais da sala são referência, não estão no site
+/img/FOTOS REAIS/
